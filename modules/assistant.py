@@ -1,5 +1,11 @@
 
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
+
+
+def current_ist_time():
+    """Return the current date and time in India Standard Time."""
+    return datetime.now(ZoneInfo("Asia/Kolkata"))
 
 
 # ==========================================
@@ -8,7 +14,7 @@ from datetime import date, datetime
 
 def generate_greeting():
 
-    hour = datetime.now().hour
+    hour = current_ist_time().hour
 
     if hour < 12:
         return "Good Morning", "🌅"
@@ -16,8 +22,11 @@ def generate_greeting():
     elif hour < 17:
         return "Good Afternoon", "☀️"
 
+    elif hour < 21:
+        return "Good Evening", "🌆"
+
     else:
-        return "Good Evening", "🌙"
+        return "Good Night", "🌙"
 
 
 # ==========================================
@@ -26,7 +35,7 @@ def generate_greeting():
 
 def generate_daily_brief(tasks, events):
 
-    today = str(date.today())
+    today = str(current_ist_time().date())
 
     pending = [
         task for task in tasks
@@ -133,7 +142,7 @@ def chatbot_response(question, tasks, events):
         overdue = [
             task for task in tasks
             if task[5] == "Pending"
-            and task[3] < str(date.today())
+            and task[3] < str(current_ist_time().date())
         ]
 
         if not overdue:
@@ -152,7 +161,7 @@ def chatbot_response(question, tasks, events):
 
         today_events = [
             event for event in events
-            if event[2] == str(date.today())
+            if event[2] == str(current_ist_time().date())
         ]
 
         if not today_events:
@@ -175,7 +184,7 @@ def chatbot_response(question, tasks, events):
 
         return (
             "📅 Today is "
-            + datetime.now().strftime("%A, %d %B %Y")
+            + current_ist_time().strftime("%A, %d %B %Y")
         )
 
     # High priority tasks
