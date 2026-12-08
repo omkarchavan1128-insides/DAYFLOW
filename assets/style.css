@@ -1,0 +1,19 @@
+/* Image appearance */
+.stImage img {
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* Better dashboard spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1450px;
+}
+
+/* Cards */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 16px;
+    border: 1px solid #e5e9f5;
+    background: #ffffff;
+}
