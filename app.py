@@ -6,6 +6,7 @@ import joblib
 
 from pathlib import Path
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from modules import tasks
 from modules import calendar as calendar_module
@@ -33,7 +34,8 @@ MODEL_PATH = BASE_DIR / "models" / "productivity_model.pkl"
 # 2. AUTOMATIC TIME-BASED THEME
 # ==========================================================
 
-current_hour = datetime.now().hour
+current_time = datetime.now(ZoneInfo("Asia/Kolkata"))
+current_hour = current_time.hour
 
 # Yellow: 5 AM to 4:59 PM
 # Blue: 5 PM to 4:59 AM
@@ -355,7 +357,7 @@ if model is not None:
 else:
     st.sidebar.warning("🟠 ML Model Not Loaded")
 
-today = date.today()
+today = current_time.date()
 today_string = str(today)
 
 st.sidebar.markdown(
